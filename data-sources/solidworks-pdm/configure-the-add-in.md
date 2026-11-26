@@ -45,6 +45,10 @@ The following fields must be configured:
 
 \[1] If you want Sheetmetal or weldments to display as child items of the BOM, make sure to enable one of the  following settings in the BOM display
 
+{% hint style="warning" %}
+After you change the primary identifier in the Data Source configuration, open Configure SharpSync and click Save. The add-in sends BOMs with the settings saved in the vault, so until you save, it keeps naming files the old way, even though the window already shows the new identifier.
+{% endhint %}
+
 Click `Connect..`. Upon success, the configured primary identifier will be listed in the `Primary Identifier` field. This is the value that will be used to identify the file in SharpSync.
 
 NOTE: If you get an error saying that no source is configured,

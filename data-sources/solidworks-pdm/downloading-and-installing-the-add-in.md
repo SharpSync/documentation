@@ -22,7 +22,7 @@ The PDM Client is only available for Windows machines. It is not available for M
 
 * Login on SharpSync
 * Navigate to the Downloads section
-* Download the **SharpSync SOLIDWORKS PDM Client**. Its name ends with the add-in's version (for example `v202601041`), and the same download is for every PDM version from 2024 on
+* Download the **SharpSync SOLIDWORKS PDM Client**. Its name ends with the add-in's version (for example `2.0.2`), and the same download is for every PDM version from 2024 on
 
 <figure><img src="../../.gitbook/assets/Screenshot 2026-10-28 at 10.01.26 AM.png" alt=""><figcaption></figcaption></figure>
 
@@ -62,11 +62,23 @@ If you extracted the files before unblocking the zip file, delete the extracted 
 
 <figure><img src="../../.gitbook/assets/swpdm_client_addin_add.png" alt=""><figcaption></figcaption></figure>
 
-* Select the SharpSync add-in from the extracted files. Make sure to _select_ _all_ the files
-
-<figure><img src="../../.gitbook/assets/swpdm_client_addin_select_files.png" alt=""><figcaption></figcaption></figure>
-
+* Open the extracted `SharpSync SOLIDWORKS PDM Client` folder. Select all its files except these four, which you leave out for now:
+  * `Microsoft.Web.WebView2.Core.dll`
+  * `Microsoft.Web.WebView2.WinForms.dll`
+  * `Microsoft.Web.WebView2.Wpf.dll`
+  * `Newtonsoft.Json.dll`
 * Click Open
+* _You have chosen to load a .Net add-in_ appears. This is expected: click OK
+* The add-in's summary shows **SharpSync PDM Addin** and its version. PDM shows the version as a whole number: version 2.0.2 shows as `302000002`. Click OK
+* Double-click the add-in, open its Files tab and click Add Files. Add the three `Microsoft.Web.WebView2` files, and click OK
+
+<figure><img src="../../.gitbook/assets/image (61).png" alt=""><figcaption><p>The add-in's Files tab, with its Add Files button</p></figcaption></figure>
+
+Don't add `Newtonsoft.Json.dll`. PDM refuses it, and the add-in works without it.
+
+{% hint style="info" %}
+If _An older version of the add-in is already loaded in memory_ appears when you click Open, one of the four files above was selected. Click OK, and add the add-in again without them.
+{% endhint %}
 
 #### If you see no other error messages, the add-in is considered installed
 
@@ -80,16 +92,18 @@ There are several things that can cause this error but these are the fixes that 
 
 ### Updating the add-in
 
-If you need to update your add-in to a newer version, you'll need to replace the files in your current add-in with the files from a newly-downloaded version:
+To update the add-in, remove it from the vault and add the new version. Your settings are kept, because they're stored in the vault, not in the add-in.
 
-* Download the newer version of the add-in from SharpSync, then unblock and extract it as described above
-* Open the SWPDM Administration tool and select the currently-installed add-in
-* In the Files tab of the currently-installed add-in, select Add Files
+{% hint style="warning" %}
+To PDM, version 2.0.2 is a different add-in from the versions before it. Remove the old SharpSync add-in from **every** vault that has it before you add 2.0.2. A vault that has both loads both, and the SharpSync menu shows every item twice.
+{% endhint %}
 
-<figure><img src="../../.gitbook/assets/image (61).png" alt=""><figcaption></figcaption></figure>
-
-* Add the newly-downloaded files to the add-in. SolidWorks PDM will replace all of the outdated files with the newer ones.
-* Click OK
+* Download the new version of the add-in from SharpSync, then unblock and extract it as described above
+* Open the administration tool. In each vault that has the SharpSync add-in, right click the add-in under Add-ins > Remove, then click Yes. Versions up to 202601041 are listed as `sharpsync-addin-swxpdm`, and versions from 2.0.2 as `sharpsync-addin-swpdm`
+* Close the administration tool. Open Task Manager (`Ctrl+Shift+Esc`) and check that no **SOLIDWORKS PDM Administration** is left under Processes
+* Open the administration tool again, and add the new version as described in [Adding the add-in to the vault](#adding-the-add-in-to-the-vault)
+* Check that Add-ins lists one SharpSync add-in, with the new version (`302000002` for 2.0.2)
+* Right click the add-in > Configure SharpSync. If you're asked to log in, click Connect... and log in. Check your settings, then click Save. The add-in sends BOMs with the settings saved in the vault, and saving makes them match what the window shows
 
 {% hint style="info" %}
 Any client machines will need to be restarted before they can use the newer version of the add-in.

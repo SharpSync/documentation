@@ -56,13 +56,24 @@ Should this happen, do the following
 * Run Registry Editor as administrator (regedit.exe)
 * Find the key in the HKCR\CLSID folder for the broken add in here
 
-> Computer\HKEY\_CLASSES\_ROOT\CLSID\\{4B1265A4-C784-4CC5-991F-2AD1442538F3}
+> Computer\HKEY\_CLASSES\_ROOT\CLSID\\{27993AB8-9C3B-47AB-855D-CC72F77D56CA}
+
+For versions up to 202601041, the key is `{4B1265A4-C784-4CC5-991F-2AD1442538F3}`.
 
 * Delete the key
 
 <figure><img src="../../.gitbook/assets/image (43).png" alt=""><figcaption></figcaption></figure>
 
 * Sometimes you might have to restart the machine, but simply logging back in to the vault should complete the registration process.
+
+## **Issue: The SharpSync menu shows every item twice**
+
+Right-clicking a file shows **Send BOM...**, **Login ...**, **Logout** and **View Logs ...** twice under SharpSync. The vault has two SharpSync add-ins: an old one, up to version 202601041, and 2.0.2 or later. To PDM they're different add-ins, so it loads both.
+
+#### The fix
+
+* In the administration tool, under Add-ins, right click the add-in listed as `sharpsync-addin-swxpdm` > Remove, then click Yes. Keep the one listed as `sharpsync-addin-swpdm`
+* Restart the client computers
 
 ## **Issue: Send BOM shows an error and the BOM isn't saved**
 
