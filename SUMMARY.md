@@ -160,6 +160,7 @@
 * [BOM Sets](advanced/bom-sets.md)
 * [Derivatives](advanced/derivatives.md)
 * [Row Component Rules](advanced/row-component-rules.md)
+* [Write back to CAD](advanced/write-back-to-cad.md)
 
 ## User management
 
