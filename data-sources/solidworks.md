@@ -8,7 +8,7 @@ icon: uncharted
 
 <table><thead><tr><th width="335.0078125">Feature</th><th width="115.390625" align="center">Read</th><th width="144.890625" align="center">Create</th><th width="113.16796875" align="center">Update</th></tr></thead><tbody><tr><td>BOM hierarchy</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span></td><td align="center">N/A</td><td align="center">N/A</td></tr><tr><td>BOM meta data **</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span></td><td align="center">N/A</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span>**</td></tr><tr><td>BOM quantities</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span></td><td align="center">N/A</td><td align="center">N/A</td></tr><tr><td>Component thumbnails</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span></td><td align="center">N/A</td><td align="center">N/A</td></tr><tr><td>BOM Configurations</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span></td><td align="center">N/A</td><td align="center">N/A</td></tr><tr><td>File derivative transfers (e.g. STEP, DXF)</td><td align="center"><span data-gb-custom-inline data-tag="emoji" data-code="2705">✅</span></td><td align="center">N/A</td><td align="center">N/A</td></tr><tr><td></td><td align="center"></td><td align="center"></td><td align="center"></td></tr></tbody></table>
 
-\*\* When a BOM is submitted, its values can be written back into your SOLIDWORKS files. CADSharp switches this on for your organization on request: see [Write back to CAD](../advanced/write-back-to-cad.md)
+\*\* When a BOM is submitted, its values can be written back into your SOLIDWORKS files. CADSharp switches this on for your organization on request: see [Write Back To CAD](../advanced/write-back-to-cad.md)
 
 ## SolidWorks Add-in Setup
 
@@ -75,7 +75,7 @@ The **SharpSync** tab has `Login`, `Logout` and `Send BOM`. The `Tools` > `Sharp
 * `Login`: the SharpSync login page opens in a window. Log in the same way as on the SharpSync website. If successful, the window will close
 * `Logout`: logs you out of the add-in
 * `Settings`: shows the `Primary Component Identifier` of your CSV Data Source. You can't change it here: change it in the Data Source. `VIEW LOGS` opens the folder that holds the add-in's log files
-  * From 3.3.0, `Settings` also has the `Write back to SOLIDWORKS` box, which starts unticked. Tick it to have SharpSync write a submitted BOM's values back into your files: see [Write back to CAD](../advanced/write-back-to-cad.md#switch-it-on-in-solidworks)
+  * From 3.3.0, `Settings` also has the `Write back to SOLIDWORKS` box, which starts unticked. Tick it to have SharpSync write a submitted BOM's values back into your files: see [Write Back To CAD](../advanced/write-back-to-cad.md#switch-it-on-in-solidworks)
   * If you're not logged in, the login window opens first. If you close it without logging in, the add-in says "Settings were not opened as you are not logged in to SharpSync, please log in and try again."
 * `About`: shows the add-in's version, whether you're logged in or not. Its `SETTINGS` button opens `Settings`
 * `Send BOM`: sends the open file's BOM (see below)
@@ -111,7 +111,7 @@ Notice that the component names are taken from the `Number` primary component id
 
 
 
-You're now ready to submit this to your ERP. When you submit it, SharpSync can also write its values back into your SOLIDWORKS files: see [Write back to CAD](../advanced/write-back-to-cad.md).
+You're now ready to submit this to your ERP. When you submit it, SharpSync can also write its values back into your SOLIDWORKS files: see [Write Back To CAD](../advanced/write-back-to-cad.md).
 
 ### What the BOM includes
 

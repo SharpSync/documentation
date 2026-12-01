@@ -5,7 +5,7 @@ description: >-
 icon: file-pen
 ---
 
-# Write back to CAD
+# Write Back To CAD
 
 `Send BOM` brings a BOM from your CAD software into SharpSync. Write-back goes the other way: when you click `Submit` on that BOM, SharpSync writes its values into the custom properties of the CAD files and saves them.
 
@@ -18,6 +18,7 @@ Write-back works with the SOLIDWORKS add-in, version 3.3.0 or later. Other CAD a
 * [Switch it on in SOLIDWORKS](write-back-to-cad.md#switch-it-on-in-solidworks)
 * [What is written](write-back-to-cad.md#what-is-written)
 * [What happens when you click Submit](write-back-to-cad.md#what-happens-when-you-click-submit)
+* [If nothing opens](write-back-to-cad.md#if-nothing-opens)
 * [Files that aren't updated](write-back-to-cad.md#files-that-arent-updated)
 * [Messages](write-back-to-cad.md#messages)
 
@@ -61,13 +62,25 @@ Install the SharpSync Protocol Handler to write submitted BOM values back into y
 
 ### What happens when you click Submit
 
-1. Your browser asks to open **SharpSync Protocol Handler**. Click `Open`. The browser can remember the answer for app.sharpsync.net if you tick its "Always allow" box.
-2. A small SharpSync window lists the steps. If SOLIDWORKS isn't running, it starts SOLIDWORKS. If a SOLIDWORKS dialog is open, it waits and says `SolidWorks is busy. Close any open SolidWorks dialog to continue`. With more than one SOLIDWORKS open, it uses the one that has the most of the BOM's files open.
-3. SOLIDWORKS opens each file, writes its values and saves it.
-4. When it's done: if you had the BOM's top file open, SOLIDWORKS and its files stay open. Otherwise the files write-back opened are closed, and if write-back started SOLIDWORKS, SOLIDWORKS closes too.
-5. The BOM's card in SharpSync shows the result: `Completed`, or `Completed with errors` if a file wasn't updated.
+1. SharpSync shows a blue note for a few seconds:
+
+   ```
+   Writing this BOM's values back into your CAD files. If nothing opened, the SharpSync Protocol Handler isn't installed on this PC: see Write Back To CAD in the SharpSync docs, or ask your administrator.
+   ```
+2. Your browser asks to open **SharpSync Protocol Handler**. Click `Open`. The browser can remember the answer for app.sharpsync.net if you tick its "Always allow" box.
+3. A small SharpSync window lists the steps. If SOLIDWORKS isn't running, it starts SOLIDWORKS. If a SOLIDWORKS dialog is open, it waits and says `SolidWorks is busy. Close any open SolidWorks dialog to continue`. With more than one SOLIDWORKS open, it uses the one that has the most of the BOM's files open.
+4. SOLIDWORKS opens each file, writes its values and saves it.
+5. When it's done: if you had the BOM's top file open, SOLIDWORKS and its files stay open. Otherwise the files write-back opened are closed, and if write-back started SOLIDWORKS, SOLIDWORKS closes too.
+6. The BOM's card in SharpSync shows the result: `Completed`, or `Completed with errors` if a file wasn't updated.
 
 Write-back runs on the PC where you click `Submit`, and opens each file where it was when the BOM was sent. Submit from the PC that sent the BOM, or from one where the files have the same paths.
+
+If submitting to your ERP fails, the BOM's values are still written back into your files. The blue note then stays until you close it, beside the red message about the ERP.
+
+### If nothing opens
+
+* **The blue note shows, but nothing opens:** the SharpSync Protocol Handler isn't installed on this PC. [Install it](write-back-to-cad.md#install-the-sharpsync-protocol-handler), then send the BOM again from SOLIDWORKS and submit the new one.
+* **No blue note shows:** this BOM isn't written back. Either write-back isn't switched on for your organization (see [What must be in place](write-back-to-cad.md#what-must-be-in-place)), or the BOM wasn't sent with the SOLIDWORKS add-in 3.3.0 or later, for example a CSV file uploaded in SharpSync.
 
 ### Files that aren't updated
 
